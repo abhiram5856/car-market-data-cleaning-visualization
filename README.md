@@ -1,171 +1,177 @@
+# 🚗 Car Market Data Cleaning & Visualization
 
+## 📌 Project Overview
 
-ML model for car selling price prediction using CarDekho.com guideded by Krish Naik
+This project focuses on cleaning, preprocessing, analyzing, and visualizing used car market data to uncover factors affecting vehicle resale value.
 
-# 🚗 Car Price Prediction System
+Real-world datasets often require preprocessing before meaningful analysis can be performed. Through data cleaning, feature engineering, and visualization, this project transforms raw automotive data into actionable business insights.
 
-A Machine Learning project that predicts the **selling price of a used car** based on various features such as present price, kilometers driven, fuel type, transmission, and ownership.
+The objective is to understand the key drivers of used car prices and communicate findings through visual reports and exploratory analysis.
 
 ---
 
-## 🚀 Project Overview
+## 🎯 Objectives
 
-This project builds a regression model to estimate the resale value of cars using real-world data. It follows a complete ML lifecycle:
-
-* Data Cleaning & Preprocessing
-* Feature Engineering
-* Exploratory Data Analysis (EDA)
-* Model Training & Hyperparameter Tuning
-* Model Evaluation
-* Model Deployment (via saved `.pkl` file)
+* Clean and preprocess raw car market data
+* Analyze vehicle pricing trends
+* Identify factors affecting resale value
+* Create visual reports using Python visualization libraries
+* Generate insights through exploratory data analysis
 
 ---
 
 ## 📂 Dataset Information
 
-The dataset contains **301 records** with the following features :
+The dataset contains information about used cars listed for resale.
+
+### Features
 
 * Year
-* Selling Price (Target Variable)
+* Selling Price
 * Present Price
 * Kms Driven
-* Fuel Type (Petrol / Diesel / CNG)
-* Seller Type (Dealer / Individual)
-* Transmission (Manual / Automatic)
+* Fuel Type
+* Seller Type
+* Transmission
 * Owner
 
----
+### Dataset Size
 
-## 🛠️ Tech Stack
-
-* **Language:** Python 🐍
-* **Libraries:**
-
-  * Pandas
-  * NumPy
-  * Matplotlib
-  * Seaborn
-  * Scikit-learn
-  * Pickle
+* 301 Records
+* Multiple categorical and numerical attributes
 
 ---
 
-## ⚙️ Workflow
+## 🛠️ Technologies Used
 
-### 1. Data Preprocessing
+### Programming Language
 
-* Removed irrelevant column (`Car_Name`)
-* Checked and confirmed no missing values
-* Created new feature:
+* Python
 
-  * `Car Age = Current Year - Year`
-* Dropped unnecessary columns
+### Libraries
 
----
-
-### 2. Feature Engineering
-
-* Applied **One-Hot Encoding** on categorical variables:
-
-  * Fuel Type
-  * Seller Type
-  * Transmission
+* Pandas
+* NumPy
+* Matplotlib
+* Seaborn
 
 ---
 
-### 3. Exploratory Data Analysis (EDA)
+## ⚙️ Data Cleaning & Preprocessing
 
-* Pairplot visualization
-* Correlation heatmap
-* Feature importance analysis using ExtraTreesRegressor
+### Data Inspection
 
----
+* Examined dataset structure and feature information
+* Verified data types and feature distributions
 
-### 4. Model Building
+### Missing Value Analysis
 
-* Used **Random Forest Regressor**
-* Performed **Hyperparameter Tuning** using `RandomizedSearchCV`
+* Checked for missing values
+* Confirmed dataset completeness
 
-#### Best Parameters:
+### Duplicate Detection
 
-* n_estimators: 1000
-* max_depth: 17
-* max_features: sqrt
-* min_samples_split: 2
-* min_samples_leaf: 1
+* Inspected the dataset for duplicate records
+* Ensured data consistency before analysis
 
----
+### Feature Engineering
 
-### 5. Model Evaluation
+Created a new feature:
 
-Evaluation metrics:
-
-* **MAE:** ~1.00
-* **MSE:** ~8.47
-* **RMSE:** ~1.00
-
-✔️ Model performs well with low prediction error
-
----
-
-## 📊 Key Insights
-
-* Present price is the most influential feature
-* Newer cars (low age) have higher resale value
-* Diesel cars tend to have better resale value
-* Manual transmission dominates dataset
-* Kilometers driven negatively impacts price
-
----
-
-## 💾 Model Saving
-
-The trained model is saved using Pickle:
-
-```bash
-random_forest_regression_model.pkl
+```text
+Car Age = Current Year - Manufacturing Year
 ```
 
----
+Additional preprocessing included:
 
-## ▶️ How to Run
-
-1. Clone the repository:
-
-```bash
-git clone https://github.com/your-username/car-price-prediction.git
-cd car-price-prediction
-```
-
-2. Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-3. Run the notebook:
-
-```bash
-jupyter notebook
-```
+* Removing irrelevant columns
+* Transforming categorical variables
+* Preparing data for visualization and analysis
 
 ---
 
-## 📈 Future Improvements
+## 📊 Exploratory Data Analysis & Visualization
 
-* Deploy as a web app (Flask / FastAPI + React)
-* Add more features (brand, engine type, location)
-* Use advanced models (XGBoost, LightGBM)
-* Improve dataset size and quality
+Several visualizations were created to identify trends and patterns in the used car market.
+
+### Pairplot Analysis
+
+Explored relationships between numerical features.
+
+### Correlation Heatmap
+
+Analyzed relationships among vehicle attributes and selling price.
+
+### Fuel Type Analysis
+
+Compared pricing patterns across Petrol, Diesel, and CNG vehicles.
+
+### Transmission Analysis
+
+Examined the effect of manual and automatic transmission on resale value.
+
+### Vehicle Age Analysis
+
+Studied how depreciation impacts selling price.
+
+### Kilometers Driven Analysis
+
+Investigated the relationship between vehicle usage and market value.
 
 ---
 
-## 💡 Use Cases
+## 📈 Key Insights
+
+* Present Price is the strongest predictor of Selling Price.
+* Newer vehicles generally retain higher resale value.
+* Diesel vehicles tend to command better resale prices.
+* Higher kilometers driven negatively impact vehicle value.
+* Vehicle age plays a significant role in depreciation.
+
+---
+
+## 📋 Results
+
+The project successfully transformed raw automotive data into meaningful insights through:
+
+✔ Data Cleaning
+
+✔ Data Preprocessing
+
+✔ Feature Engineering
+
+✔ Exploratory Data Analysis
+
+✔ Data Visualization
+
+✔ Market Trend Analysis
+
+✔ Business Insight Generation
+
+---
+
+## 🎓 Skills Demonstrated
+
+* Data Cleaning
+* Data Preprocessing
+* Exploratory Data Analysis (EDA)
+* Data Visualization
+* Feature Engineering
+* Correlation Analysis
+* Pandas
+* NumPy
+* Matplotlib
+* Seaborn
+
+---
+
+## 💡 Applications
 
 * Used Car Pricing Platforms
-* Dealership Price Estimation
-* Resale Value Prediction
-* Automotive Market Analysis
+* Automotive Market Research
+* Vehicle Valuation Systems
+* Dealership Analytics
+* Business Intelligence
 
 ---
 
@@ -173,13 +179,10 @@ jupyter notebook
 
 **Abhiram Modukuru**
 
-* AIML Student | Tech Enthusiast | Future Entrepreneur 🚀
-* Interested in ML, Web Dev & Building Real Products
+AIML Student | Data Science Enthusiast | Aspiring Entrepreneur
+
+Passionate about Data Analytics, Machine Learning, and Building Real-World Solutions.
 
 ---
 
-## ⭐ If you like this project
-
-Give it a ⭐ on GitHub and share it!
-
----
+⭐ If you found this project useful, consider giving it a star on GitHub!
